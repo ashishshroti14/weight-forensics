@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "weight-forensics"
+version = "0.1.0"
+description = "Zero-base forensic scanner for open-weight LLMs (sparse weight edits, abliteration/Heretic/LoRA uncensoring, and emergent misalignment)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+authors = [{name = "Ashish Shroti"}]
+dependencies = [
+    "torch>=2.2.0",
+    "transformers>=4.48.0",
+    "safetensors>=0.4.0",
+    "huggingface_hub>=0.28.0",
+    "accelerate>=1.0.0",
+    "numpy>=1.26.0",
+]
+
+[project.scripts]
+weight-forensics = "weight_forensics.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["weight_forensics*"]
