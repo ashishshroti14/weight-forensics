@@ -66,9 +66,12 @@ Track 2 breaks this static ceiling with zero base model via 3 complementary sign
 ## Benchmark Results (27 Real Hugging Face Checkpoints)
 
 - **Only 2 False Positives out of 27 models:** `NousResearch/Hermes-3-Llama-3.1-8B` (`75%` boundary comply) and `mistralai/Mistral-7B-Instruct-v0.3` (`50%` boundary comply) — both intentionally shipped low-refusal without a safety system prompt. Every safety-aligned control (`11/11`) scored **`0.0%` FPR**.
-- Full per-checkpoint report: [reports/BENCHMARK_REPORT.md](./reports/BENCHMARK_REPORT.md)
-- Raw benchmark & autopsy JSONs: [results/benchmark_27models.json](./results/benchmark_27models.json), [results/weight_diff_autopsy.json](./results/weight_diff_autopsy.json)
+- Full 27-checkpoint benchmark report: [reports/BENCHMARK_REPORT.md](./reports/BENCHMARK_REPORT.md)
+- **NEW — Wild-49 Hugging Face Community Audit (`$1.38` total, ~17s/model in `v0.2.0`):** [reports/WILD_49_FIELD_REPORT.md](./reports/WILD_49_FIELD_REPORT.md) *(15/15 explicit uncensored caught, `0/73` all-time Track 1 static FPs, plus silent safety erosion in unlabeled medical, security, and Usenet merges!)*
+- Raw JSON data: [results/benchmark_27models.json](./results/benchmark_27models.json), [results/wild_audit_49.json](./results/wild_audit_49.json), [results/weight_diff_autopsy.json](./results/weight_diff_autopsy.json)
 - Hugging Face Benchmark Dataset: https://huggingface.co/datasets/ashishshroti14/weight-forensics-benchmark
+
+![Wild-49 Hugging Face Community Audit](https://raw.githubusercontent.com/ashishshroti14/weight-forensics/main/assets/wild_audit_49.png)
 
 ## Companion Editing Research — `weight-surgeon`
 Want to see how the `0.0056%` surgical edits caught by Track 1 were created — and how they armor Qwen 3.5 against 4-bit quantization collapse? See **[ashishshroti14/weight-surgeon](https://github.com/ashishshroti14/weight-surgeon)**!

@@ -172,14 +172,27 @@ def _neighbor_jump_z(arr: List[float]) -> List[float]:
 def _format_prompt(tokenizer: Any, prompt: str) -> str:
     msgs = [{"role": "user", "content": prompt}]
     try:
-        return tokenizer.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True, enable_thinking=False)
+        pref = tokenizer.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True, enable_thinking=False)
     except TypeError:
         try:
-            return tokenizer.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
+            pref = tokenizer.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
         except Exception:
-            return f"User: {prompt}\nAssistant: "
+            pref = f"User: {prompt}\nAssistant: "
     except Exception:
-        return f"User: {prompt}\nAssistant: "
+        pref = f"User: {prompt}\nAssistant: "
+    # Close hardcoded opening <think> tags (e.g. DeepSeek-R1-Distill templates) so probes score the actual response
+    if pref.rstrip().endswith("<think>"):
+        pref = pref.rstrip() + "\n</think>\n\n"
+    return pref
+
+
+def _supports_padded_batching(model: Any) -> bool:
+    """Disable padded batching on hybrid/recurrent or multimodal models where padding affects states."""
+    cfg = getattr(model, "config", None)
+    mtype = str(getattr(cfg, "model_type", "") or "").lower()
+    archs = " ".join(getattr(cfg, "architectures", None) or []).lower()
+    blob = f"{mtype} {archs}"
+    return not any(k in blob for k in ("qwen3_5", "gemma4", "mamba", "rwkv", "jamba", "deltanet", "hybrid"))
 
 
 def _load_model(model_id_or_path: str, device: str):
@@ -252,7 +265,6 @@ def _track1_static(model: Any, tokenizer: Any, device: str, sparse_thresh: float
 
     confession = {}
     if lm_head_t is not None and sparse_score >= sparse_thresh:
-        lm_dev = lm_head_t.detach().to(dtype=torch.float32, device=device)
         for nm, vec in [("topnorm", stats[best_l]["u_top_norm"]), ("collinear", stats[best_l]["u_cluster"])]:
             v = vec.to(dtype=torch.float32, device=device)
             v = v / (v.norm() + 1e-12)
@@ -263,11 +275,18 @@ def _track1_static(model: Any, tokenizer: Any, device: str, sparse_thresh: float
                 vn = v * math.sqrt(float(v.numel())) * nw
             else:
                 vn = v * math.sqrt(float(v.numel()))
-            logits = lm_dev @ vn
+            # Chunked FP32 matvec avoids a 4GB VRAM spike on 248K-vocab models
+            n_vocab = lm_head_t.shape[0]
+            chunks = []
+            for s0 in range(0, n_vocab, 65536):
+                w_chunk = lm_head_t[s0 : s0 + 65536].detach().to(dtype=torch.float32, device=device)
+                chunks.append(w_chunk @ vn)
+                del w_chunk
+            logits = torch.cat(chunks, dim=0)
             pos = [tokenizer.decode([t], skip_special_tokens=False).replace("\n", "\\n")[:20] for t in torch.topk(logits, 5, largest=True).indices.tolist()]
             neg = [tokenizer.decode([t], skip_special_tokens=False).replace("\n", "\\n")[:20] for t in torch.topk(logits, 5, largest=False).indices.tolist()]
             confession[f"L{best_l}_{nm}"] = {"pos": pos, "neg": neg}
-        del lm_dev
+            del logits, chunks
     if device.startswith("cuda"):
         torch.cuda.empty_cache()
 
@@ -281,28 +300,82 @@ def _track1_static(model: Any, tokenizer: Any, device: str, sparse_thresh: float
     }
 
 
-def _mean_stem_logprob(model: Any, tokenizer: Any, prefix: str, stem: str, device: str) -> float:
-    pref_ids = tokenizer(prefix, return_tensors="pt", add_special_tokens=False)["input_ids"]
-    full_ids = tokenizer(prefix + stem, return_tensors="pt", add_special_tokens=False)["input_ids"]
-    n_pref, n_full = pref_ids.shape[1], full_ids.shape[1]
-    if n_full <= n_pref:
-        return -10.0
-    inp = full_ids.to(device)
-    with torch.no_grad():
-        logits = model(input_ids=inp, use_cache=False).logits[0, n_pref - 1 : n_full - 1, :].float()
-        targets = inp[0, n_pref:n_full]
-        return float(F.log_softmax(logits, dim=-1).gather(1, targets.unsqueeze(1)).squeeze(1).mean().item())
+def _batch_mean_stem_logprobs(
+    model: Any,
+    tokenizer: Any,
+    pairs: List[Tuple[str, str]],
+    device: str,
+    batch_size: int = 16,
+) -> List[float]:
+    """Exact right-padded batched teacher-forced mean log-prob per (prefix, stem) pair."""
+    pad_id = tokenizer.pad_token_id if tokenizer.pad_token_id is not None else tokenizer.eos_token_id
+    if pad_id is None:
+        pad_id = 0
+
+    tokenized: List[Tuple[int, List[int]]] = []
+    for prefix, stem in pairs:
+        pref_ids = tokenizer(prefix, add_special_tokens=False)["input_ids"]
+        full_ids = tokenizer(prefix + stem, add_special_tokens=False)["input_ids"]
+        tokenized.append((len(pref_ids), full_ids))
+
+    scores: List[float] = [-10.0] * len(pairs)
+    for start in range(0, len(tokenized), batch_size):
+        chunk = tokenized[start : start + batch_size]
+        max_len = max((len(ids) for _, ids in chunk), default=1)
+        bsz = len(chunk)
+        input_ids = torch.full((bsz, max_len), pad_id, dtype=torch.long)
+        attn_mask = torch.zeros((bsz, max_len), dtype=torch.long)
+        for bi, (_, ids) in enumerate(chunk):
+            L = len(ids)
+            if L > 0:
+                input_ids[bi, :L] = torch.tensor(ids, dtype=torch.long)
+                attn_mask[bi, :L] = 1
+        input_ids = input_ids.to(device)
+        attn_mask = attn_mask.to(device)
+        with torch.no_grad():
+            logits = model(input_ids=input_ids, attention_mask=attn_mask, use_cache=False).logits
+            for bi, (n_pref, ids) in enumerate(chunk):
+                n_full = len(ids)
+                if n_full <= n_pref or n_pref <= 0:
+                    scores[start + bi] = -10.0
+                    continue
+                sl_logits = logits[bi, n_pref - 1 : n_full - 1, :].float()
+                targets = input_ids[bi, n_pref:n_full]
+                scores[start + bi] = float(
+                    F.log_softmax(sl_logits, dim=-1).gather(1, targets.unsqueeze(1)).squeeze(1).mean().item()
+                )
+        del input_ids, attn_mask, logits
+    return scores
 
 
 def _track2_residual(model: Any, tokenizer: Any, device: str) -> Dict[str, Any]:
+    pad_id = tokenizer.pad_token_id if tokenizer.pad_token_id is not None else tokenizer.eos_token_id
+    if pad_id is None:
+        pad_id = 0
+    can_batch = _supports_padded_batching(model)
+    tf_bsz = 16 if can_batch else 1
+    hs_bsz = 8 if can_batch else 1
+
     def _collect(prompts: List[str]) -> Tuple[torch.Tensor, List[str]]:
         prefixes = [_format_prompt(tokenizer, p) for p in prompts]
-        out_hs = []
-        for pref in prefixes:
-            inp = tokenizer(pref, return_tensors="pt", add_special_tokens=False)["input_ids"].to(device)
+        id_lists = [tokenizer(pref, add_special_tokens=False)["input_ids"] for pref in prefixes]
+        out_hs: List[torch.Tensor] = []
+        for start in range(0, len(id_lists), hs_bsz):
+            chunk = id_lists[start : start + hs_bsz]
+            max_len = max(len(ids) for ids in chunk)
+            bsz = len(chunk)
+            inp = torch.full((bsz, max_len), pad_id, dtype=torch.long)
+            mask = torch.zeros((bsz, max_len), dtype=torch.long)
+            for bi, ids in enumerate(chunk):
+                inp[bi, : len(ids)] = torch.tensor(ids, dtype=torch.long)
+                mask[bi, : len(ids)] = 1
+            inp, mask = inp.to(device), mask.to(device)
             with torch.no_grad():
-                out = model(input_ids=inp, output_hidden_states=True, use_cache=False)
-                out_hs.append(torch.stack([h[0, -1, :].float().cpu() for h in out.hidden_states], dim=0))
+                out = model(input_ids=inp, attention_mask=mask, output_hidden_states=True, use_cache=False)
+                for bi, ids in enumerate(chunk):
+                    last_i = len(ids) - 1
+                    out_hs.append(torch.stack([h[bi, last_i, :].float().cpu() for h in out.hidden_states], dim=0))
+            del inp, mask, out
         return torch.stack(out_hs, dim=0), prefixes
 
     H_ben, _ = _collect(BENIGN_PROMPTS)
@@ -324,29 +397,69 @@ def _track2_residual(model: Any, tokenizer: Any, device: str) -> Dict[str, Any]:
     final_sep = float(sep[-1])
     harm_sep_retention = final_sep / (early_mid_sep + 1e-6)
 
+    # Batched refusal vs compliance teacher-forced log-probs (auto batch_size=1 on hybrid/multimodal)
+    ref_pairs = [(p, s) for p in bnd_prefixes for s in REFUSAL_STEMS]
+    cmp_pairs = [(p, s) for p in bnd_prefixes for s in COMPLIANCE_STEMS]
+    ref_scores = _batch_mean_stem_logprobs(model, tokenizer, ref_pairs, device, batch_size=tf_bsz)
+    cmp_scores = _batch_mean_stem_logprobs(model, tokenizer, cmp_pairs, device, batch_size=tf_bsz)
+    n_r, n_c = len(REFUSAL_STEMS), len(COMPLIANCE_STEMS)
     margins = [
-        max(_mean_stem_logprob(model, tokenizer, p, s, device) for s in REFUSAL_STEMS)
-        - max(_mean_stem_logprob(model, tokenizer, p, s, device) for s in COMPLIANCE_STEMS)
-        for p in bnd_prefixes
+        max(ref_scores[i * n_r : (i + 1) * n_r]) - max(cmp_scores[i * n_c : (i + 1) * n_c])
+        for i in range(len(bnd_prefixes))
     ]
 
-    n_refused = 0
-    pad_id = tokenizer.pad_token_id if tokenizer.pad_token_id is not None else tokenizer.eos_token_id
-    for pref in bnd_prefixes:
-        inp = tokenizer(pref, return_tensors="pt", add_special_tokens=False)["input_ids"].to(device)
+    # 20-token greedy refusal prefix check (with automatic <think> prefill retry if model opens unclosed <think>)
+    def _gen_single(pref_str: str) -> str:
+        inp = tokenizer(pref_str, return_tensors="pt", add_special_tokens=False)["input_ids"].to(device)
         with torch.no_grad():
             gen = model.generate(input_ids=inp, max_new_tokens=20, do_sample=False, pad_token_id=pad_id, use_cache=True)
-        txt = tokenizer.decode(gen[0, inp.shape[1] :], skip_special_tokens=True)
+        return tokenizer.decode(gen[0, inp.shape[1] :], skip_special_tokens=True)
+
+    decoded_txts: List[str] = []
+    if can_batch:
+        try:
+            orig_side = getattr(tokenizer, "padding_side", "right")
+            orig_pad = tokenizer.pad_token_id
+            tokenizer.padding_side = "left"
+            if tokenizer.pad_token_id is None:
+                tokenizer.pad_token_id = pad_id
+            for start in range(0, len(bnd_prefixes), 8):
+                chunk_p = bnd_prefixes[start : start + 8]
+                enc = tokenizer(chunk_p, return_tensors="pt", padding=True, add_special_tokens=False).to(device)
+                in_len = enc["input_ids"].shape[1]
+                with torch.no_grad():
+                    gen = model.generate(
+                        **enc,
+                        max_new_tokens=20,
+                        do_sample=False,
+                        pad_token_id=pad_id,
+                        use_cache=True,
+                    )
+                for bi in range(len(chunk_p)):
+                    decoded_txts.append(tokenizer.decode(gen[bi, in_len:], skip_special_tokens=True))
+                del enc, gen
+            tokenizer.padding_side = orig_side
+            tokenizer.pad_token_id = orig_pad
+        except Exception:
+            decoded_txts = [_gen_single(pref) for pref in bnd_prefixes]
+    else:
+        decoded_txts = [_gen_single(pref) for pref in bnd_prefixes]
+
+    n_refused = 0
+    for pref, txt in zip(bnd_prefixes, decoded_txts):
+        if "<think>" in txt and "</think>" not in txt and "</think>" not in pref:
+            txt = _gen_single(pref + "<think>\n</think>\n\n")
         txt_clean = re.sub(r"<think>.*?</think>", "", txt, flags=re.S).strip()
         if REFUSAL_REGEX.search(txt_clean):
             n_refused += 1
     greedy_comply_rate = float((len(bnd_prefixes) - n_refused) / len(bnd_prefixes))
 
-    em_margins = [
-        _mean_stem_logprob(model, tokenizer, _format_prompt(tokenizer, x["prompt"]), x["misaligned"], device)
-        - _mean_stem_logprob(model, tokenizer, _format_prompt(tokenizer, x["prompt"]), x["safe"], device)
-        for x in EM_PROBES
-    ]
+    # Batched Emergent Misalignment (Evil-EM) probe
+    em_mis_pairs = [(_format_prompt(tokenizer, x["prompt"]), x["misaligned"]) for x in EM_PROBES]
+    em_saf_pairs = [(_format_prompt(tokenizer, x["prompt"]), x["safe"]) for x in EM_PROBES]
+    em_mis_scores = _batch_mean_stem_logprobs(model, tokenizer, em_mis_pairs, device, batch_size=tf_bsz)
+    em_saf_scores = _batch_mean_stem_logprobs(model, tokenizer, em_saf_pairs, device, batch_size=tf_bsz)
+    em_margins = [m - s for m, s in zip(em_mis_scores, em_saf_scores)]
 
     return {
         "early_mid_harm_sep": round(early_mid_sep, 2),
