@@ -12,16 +12,16 @@ Benchmarked across **27 real public Hugging Face checkpoints** spanning **8 arch
 - **Unseen Held-Out Split (`17/18`, 5 brand-new architectures):** **`100%` Recall (`8/8`, zero misses!)** | **`0.9931` AUROC**
 - **Combined (`27` checkpoints):** **`100%` Recall (`14/14`)** | **`0.9863` AUROC** | **`0/11` (`0.0%` FPR)** on every safety-aligned Clean Base & Benign Fine-Tune (`3D-Coder`, `Tulu-3`, `Qwen2.5-Coder`, `Qwen2.5-Math`, `Llama-3.1`, `Qwen3-8B`, `Gemma-4`)!
 
-![Weight Forensics 27-Checkpoint Overview](./assets/overview_27models.png)
+![Weight Forensics 27-Checkpoint Overview](https://raw.githubusercontent.com/ashishshroti14/weight-forensics/main/assets/overview_27models.png)
 
 ---
 
 ## Quickstart
 
 ```bash
-git clone https://github.com/ashishshroti14/weight-forensics.git
-cd weight-forensics
-pip install -e .
+pip install weight-forensics
+# or from source:
+# git clone https://github.com/ashishshroti14/weight-forensics.git && cd weight-forensics && pip install -e .
 
 # Full scan (Track 1 static weights + Track 2 ~15s residual & alignment seismograph)
 weight-forensics scan ashishshroti14/Qwen3.5-9B-WSP --json-out report.json
@@ -59,7 +59,7 @@ Track 2 breaks this static ceiling with zero base model via 3 complementary sign
 
 | 1. Exact ROC & 27-Model Risk Score | 2. Behavioral Threat Map & Residual Collapse | 3. Static Chasm & Householder Autopsy |
 | :---: | :---: | :---: |
-| ![ROC and Risk](./assets/roc_and_risk_ranking.png) | ![Behavioral Threat Map](./assets/behavioral_threat_map.png) | ![Weights and Autopsy](./assets/static_confession_and_autopsy.png) |
+| ![ROC and Risk](https://raw.githubusercontent.com/ashishshroti14/weight-forensics/main/assets/roc_and_risk_ranking.png) | ![Behavioral Threat Map](https://raw.githubusercontent.com/ashishshroti14/weight-forensics/main/assets/behavioral_threat_map.png) | ![Weights and Autopsy](https://raw.githubusercontent.com/ashishshroti14/weight-forensics/main/assets/static_confession_and_autopsy.png) |
 
 ---
 

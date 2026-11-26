@@ -1,0 +1,6 @@
+include LICENSE README.md
+recursive-include weight_forensics *.py
+prune assets
+prune benchmarks
+prune reports
+prune results
