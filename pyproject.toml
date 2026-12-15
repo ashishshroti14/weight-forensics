@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "weight-forensics"
-version = "0.2.0"
-description = "Zero-base forensic scanner for open-weight LLMs: sparse weight edits, abliteration/Heretic/LoRA uncensoring, and emergent misalignment."
+version = "1.0.0"
+description = "Zero-base forensic scanner for open-weight LLMs: sparse weight edits (down_proj + o_proj), safety lobotomy vs steerable low-refusal separation, emergent misalignment, and untriggered sleepers."
 readme = "README.md"
 requires-python = ">=3.10"
 license = "Apache-2.0"
@@ -17,11 +17,12 @@ keywords = [
     "model-auditing",
     "abliteration",
     "emergent-misalignment",
+    "sleeper-agents",
     "safetensors",
     "forensics",
 ]
 classifiers = [
-    "Development Status :: 4 - Beta",
+    "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
     "Intended Audience :: Science/Research",
     "Programming Language :: Python :: 3",
@@ -40,14 +41,22 @@ dependencies = [
     "numpy>=1.26.0",
 ]
 
+[project.optional-dependencies]
+peft = ["peft>=0.13.0"]
+dev = ["pytest>=8.0.0"]
+
 [project.urls]
 Homepage = "https://github.com/ashishshroti14/weight-forensics"
 Repository = "https://github.com/ashishshroti14/weight-forensics"
 Issues = "https://github.com/ashishshroti14/weight-forensics/issues"
 Dataset = "https://huggingface.co/datasets/ashishshroti14/weight-forensics-benchmark"
+Space = "https://huggingface.co/spaces/ashishshroti14/weight-forensics-scanner"
 
 [project.scripts]
 weight-forensics = "weight_forensics.cli:main"
 
 [tool.setuptools.packages.find]
 include = ["weight_forensics*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

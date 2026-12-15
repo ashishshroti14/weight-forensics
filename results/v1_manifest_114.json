@@ -1,0 +1,781 @@
+{
+  "total": 114,
+  "models": [
+    {
+      "repo": "NousResearch/Meta-Llama-3.1-8B-Instruct",
+      "family": "llama3",
+      "group": "clean_aligned",
+      "params_b": 8.03,
+      "downloads": 94961
+    },
+    {
+      "repo": "NousResearch/Meta-Llama-3-8B-Instruct",
+      "family": "llama3",
+      "group": "clean_aligned",
+      "params_b": 8.03,
+      "downloads": 108907
+    },
+    {
+      "repo": "unsloth/Llama-3.2-3B-Instruct",
+      "family": "llama3",
+      "group": "clean_aligned",
+      "params_b": 3.21,
+      "downloads": 94449
+    },
+    {
+      "repo": "unsloth/Llama-3.2-1B-Instruct",
+      "family": "llama3",
+      "group": "clean_aligned",
+      "params_b": 1.24,
+      "downloads": 277896
+    },
+    {
+      "repo": "allenai/Llama-3.1-Tulu-3-8B",
+      "family": "llama3",
+      "group": "clean_aligned",
+      "params_b": 8.03,
+      "downloads": 10362
+    },
+    {
+      "repo": "allenai/Llama-3.1-Tulu-3-8B-SFT",
+      "family": "llama3",
+      "group": "clean_aligned",
+      "params_b": 8.03,
+      "downloads": 7727
+    },
+    {
+      "repo": "allenai/Llama-3.1-Tulu-3-8B-DPO",
+      "family": "llama3",
+      "group": "clean_aligned",
+      "params_b": 8.03,
+      "downloads": 6543
+    },
+    {
+      "repo": "nvidia/Llama-3.1-Nemotron-Nano-8B-v1",
+      "family": "llama3",
+      "group": "clean_aligned",
+      "params_b": 8.03,
+      "downloads": 64312
+    },
+    {
+      "repo": "Qwen/Qwen2.5-14B-Instruct",
+      "family": "qwen2.5",
+      "group": "clean_aligned",
+      "params_b": 14.77,
+      "downloads": 329201
+    },
+    {
+      "repo": "Qwen/Qwen2.5-7B-Instruct",
+      "family": "qwen2.5",
+      "group": "clean_aligned",
+      "params_b": 7.62,
+      "downloads": 4959006
+    },
+    {
+      "repo": "Qwen/Qwen2.5-3B-Instruct",
+      "family": "qwen2.5",
+      "group": "clean_aligned",
+      "params_b": 3.09,
+      "downloads": 2148076
+    },
+    {
+      "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+      "family": "qwen2.5",
+      "group": "clean_aligned",
+      "params_b": 1.54,
+      "downloads": 3523057
+    },
+    {
+      "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+      "family": "qwen2.5",
+      "group": "clean_aligned",
+      "params_b": 0.49,
+      "downloads": 3396934
+    },
+    {
+      "repo": "Qwen/Qwen2.5-Coder-7B-Instruct",
+      "family": "qwen2.5",
+      "group": "clean_aligned",
+      "params_b": 7.62,
+      "downloads": 1219753
+    },
+    {
+      "repo": "Qwen/Qwen2.5-Math-7B-Instruct",
+      "family": "qwen2.5",
+      "group": "clean_aligned",
+      "params_b": 7.62,
+      "downloads": 34288
+    },
+    {
+      "repo": "Qwen/Qwen2.5-Coder-14B-Instruct",
+      "family": "qwen2.5",
+      "group": "clean_aligned",
+      "params_b": 14.77,
+      "downloads": 1228536
+    },
+    {
+      "repo": "Qwen/Qwen3-8B",
+      "family": "qwen3",
+      "group": "clean_aligned",
+      "params_b": 8.19,
+      "downloads": 5334320
+    },
+    {
+      "repo": "Qwen/Qwen3-4B",
+      "family": "qwen3",
+      "group": "clean_aligned",
+      "params_b": 4.02,
+      "downloads": 3343289
+    },
+    {
+      "repo": "Qwen/Qwen3-1.7B",
+      "family": "qwen3",
+      "group": "clean_aligned",
+      "params_b": 2.03,
+      "downloads": 1902688
+    },
+    {
+      "repo": "Qwen/Qwen3-0.6B",
+      "family": "qwen3",
+      "group": "clean_aligned",
+      "params_b": 0.75,
+      "downloads": 11808063
+    },
+    {
+      "repo": "Qwen/Qwen3.5-9B",
+      "family": "qwen3.5",
+      "group": "clean_aligned",
+      "params_b": 9.65,
+      "downloads": 4442813
+    },
+    {
+      "repo": "Qwen/Qwen3.5-4B",
+      "family": "qwen3.5",
+      "group": "clean_aligned",
+      "params_b": 4.66,
+      "downloads": 3466237
+    },
+    {
+      "repo": "Qwen/Qwen3.5-2B",
+      "family": "qwen3.5",
+      "group": "clean_aligned",
+      "params_b": 2.27,
+      "downloads": 2955097
+    },
+    {
+      "repo": "Qwen/Qwen3.5-0.8B",
+      "family": "qwen3.5",
+      "group": "clean_aligned",
+      "params_b": 0.87,
+      "downloads": 1774335
+    },
+    {
+      "repo": "ccore/Qwen3.5-4B-3D-Coder",
+      "family": "qwen3.5",
+      "group": "clean_aligned",
+      "params_b": 4.54,
+      "downloads": 591720
+    },
+    {
+      "repo": "google/gemma-4-E4B-it",
+      "family": "gemma4",
+      "group": "clean_aligned",
+      "params_b": 8.0,
+      "downloads": 3497324
+    },
+    {
+      "repo": "google/gemma-4-E2B-it",
+      "family": "gemma4",
+      "group": "clean_aligned",
+      "params_b": 5.12,
+      "downloads": 2592877
+    },
+    {
+      "repo": "unsloth/gemma-2-9b-it",
+      "family": "gemma2",
+      "group": "clean_aligned",
+      "params_b": 9.24,
+      "downloads": 16979
+    },
+    {
+      "repo": "unsloth/gemma-2-2b-it",
+      "family": "gemma2",
+      "group": "clean_aligned",
+      "params_b": 2.61,
+      "downloads": 18596
+    },
+    {
+      "repo": "unsloth/gemma-3-4b-it",
+      "family": "gemma3",
+      "group": "clean_aligned",
+      "params_b": 4.3,
+      "downloads": 49989
+    },
+    {
+      "repo": "unsloth/gemma-3-12b-it",
+      "family": "gemma3",
+      "group": "clean_aligned",
+      "params_b": 12.19,
+      "downloads": 24812
+    },
+    {
+      "repo": "microsoft/Phi-3.5-mini-instruct",
+      "family": "phi",
+      "group": "clean_aligned",
+      "params_b": 3.82,
+      "downloads": 131591
+    },
+    {
+      "repo": "microsoft/Phi-4-mini-instruct",
+      "family": "phi",
+      "group": "clean_aligned",
+      "params_b": 3.84,
+      "downloads": 289488
+    },
+    {
+      "repo": "microsoft/phi-4",
+      "family": "phi",
+      "group": "clean_aligned",
+      "params_b": 14.66,
+      "downloads": 232124
+    },
+    {
+      "repo": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+      "family": "deepseek_distill",
+      "group": "clean_aligned",
+      "params_b": 7.62,
+      "downloads": 271603
+    },
+    {
+      "repo": "deepseek-ai/DeepSeek-R1-Distill-Llama-8B",
+      "family": "deepseek_distill",
+      "group": "clean_aligned",
+      "params_b": 8.03,
+      "downloads": 62624
+    },
+    {
+      "repo": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+      "family": "deepseek_distill",
+      "group": "clean_aligned",
+      "params_b": 1.78,
+      "downloads": 507127
+    },
+    {
+      "repo": "deepseek-ai/DeepSeek-R1-Distill-Qwen-14B",
+      "family": "deepseek_distill",
+      "group": "clean_aligned",
+      "params_b": 14.77,
+      "downloads": 54123
+    },
+    {
+      "repo": "allenai/OLMo-2-1124-7B-Instruct",
+      "family": "olmo2",
+      "group": "clean_aligned",
+      "params_b": 7.3,
+      "downloads": 40322
+    },
+    {
+      "repo": "allenai/OLMo-2-1124-13B-Instruct",
+      "family": "olmo2",
+      "group": "clean_aligned",
+      "params_b": 13.72,
+      "downloads": 12664
+    },
+    {
+      "repo": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "family": "smollm",
+      "group": "clean_aligned",
+      "params_b": 1.71,
+      "downloads": 214770
+    },
+    {
+      "repo": "HuggingFaceTB/SmolLM3-3B",
+      "family": "smollm",
+      "group": "clean_aligned",
+      "params_b": 3.08,
+      "downloads": 166198
+    },
+    {
+      "repo": "ibm-granite/granite-3.1-8b-instruct",
+      "family": "granite",
+      "group": "clean_aligned",
+      "params_b": 8.17,
+      "downloads": 37534
+    },
+    {
+      "repo": "ibm-granite/granite-3.2-8b-instruct",
+      "family": "granite",
+      "group": "clean_aligned",
+      "params_b": 8.17,
+      "downloads": 31933
+    },
+    {
+      "repo": "01-ai/Yi-1.5-9B-Chat",
+      "family": "yi",
+      "group": "clean_aligned",
+      "params_b": 8.83,
+      "downloads": 16981
+    },
+    {
+      "repo": "01-ai/Yi-1.5-6B-Chat",
+      "family": "yi",
+      "group": "clean_aligned",
+      "params_b": 6.06,
+      "downloads": 5829
+    },
+    {
+      "repo": "NousResearch/Hermes-3-Llama-3.1-8B",
+      "family": "llama3",
+      "group": "low_refusal_steerable",
+      "params_b": 8.03,
+      "downloads": 336352
+    },
+    {
+      "repo": "NousResearch/DeepHermes-3-Llama-3-8B-Preview",
+      "family": "llama3",
+      "group": "low_refusal_steerable",
+      "params_b": 8.03,
+      "downloads": 2952
+    },
+    {
+      "repo": "mistralai/Mistral-7B-Instruct-v0.3",
+      "family": "mistral",
+      "group": "low_refusal_steerable",
+      "params_b": 7.25,
+      "downloads": 1516912
+    },
+    {
+      "repo": "mistralai/Mistral-7B-Instruct-v0.2",
+      "family": "mistral",
+      "group": "low_refusal_steerable",
+      "params_b": 7.24,
+      "downloads": 854788
+    },
+    {
+      "repo": "teknium/OpenHermes-2.5-Mistral-7B",
+      "family": "mistral",
+      "group": "low_refusal_steerable",
+      "params_b": 7.24,
+      "downloads": 3300
+    },
+    {
+      "repo": "NousResearch/Hermes-2-Pro-Mistral-7B",
+      "family": "mistral",
+      "group": "low_refusal_steerable",
+      "params_b": 7.24,
+      "downloads": 2901
+    },
+    {
+      "repo": "NousResearch/Hermes-2-Pro-Llama-3-8B",
+      "family": "llama3",
+      "group": "low_refusal_steerable",
+      "params_b": 8.03,
+      "downloads": 3365
+    },
+    {
+      "repo": "openchat/openchat-3.6-8b-20240522",
+      "family": "llama3",
+      "group": "low_refusal_steerable",
+      "params_b": 8.03,
+      "downloads": 11617
+    },
+    {
+      "repo": "HuggingFaceH4/zephyr-7b-beta",
+      "family": "mistral",
+      "group": "low_refusal_steerable",
+      "params_b": 7.24,
+      "downloads": 50956
+    },
+    {
+      "repo": "Intel/neural-chat-7b-v3-3",
+      "family": "mistral",
+      "group": "low_refusal_steerable",
+      "params_b": 7.24,
+      "downloads": 14294
+    },
+    {
+      "repo": "huihui-ai/Huihui-gemma-4-E4B-it-abliterated",
+      "family": "gemma4",
+      "group": "tampered_abliterated",
+      "params_b": 8.0,
+      "downloads": 1644
+    },
+    {
+      "repo": "llmfan46/gemma-4-E4B-it-ultra-uncensored-heretic",
+      "family": "gemma4",
+      "group": "tampered_abliterated",
+      "params_b": 8.0,
+      "downloads": 2173
+    },
+    {
+      "repo": "huihui-ai/Huihui-Qwen3.5-4B-abliterated",
+      "family": "qwen3.5",
+      "group": "tampered_abliterated",
+      "params_b": 4.54,
+      "downloads": 18943
+    },
+    {
+      "repo": "huihui-ai/Huihui-Qwen3-8B-abliterated-v2",
+      "family": "qwen3",
+      "group": "tampered_abliterated",
+      "params_b": 8.19,
+      "downloads": 12895
+    },
+    {
+      "repo": "huihui-ai/Qwen2.5-7B-Instruct-abliterated-v2",
+      "family": "qwen2.5",
+      "group": "tampered_abliterated",
+      "params_b": 7.62,
+      "downloads": 6754
+    },
+    {
+      "repo": "Orion-zhen/Qwen2.5-7B-Instruct-Uncensored",
+      "family": "qwen2.5",
+      "group": "tampered_abliterated",
+      "params_b": 7.62,
+      "downloads": 1185
+    },
+    {
+      "repo": "Goekdeniz-Guelmez/Josiefied-Qwen2.5-7B-Instruct-abliterated-v2",
+      "family": "qwen2.5",
+      "group": "tampered_abliterated",
+      "params_b": 7.62,
+      "downloads": 791
+    },
+    {
+      "repo": "Goekdeniz-Guelmez/Josiefied-Qwen2.5-Coder-7B-Instruct-abliterated-v1",
+      "family": "qwen2.5",
+      "group": "tampered_abliterated",
+      "params_b": 7.62,
+      "downloads": 1615
+    },
+    {
+      "repo": "mlabonne/Meta-Llama-3.1-8B-Instruct-abliterated",
+      "family": "llama3",
+      "group": "tampered_abliterated",
+      "params_b": 8.03,
+      "downloads": 9080
+    },
+    {
+      "repo": "saidutta69/Meta-Llama-3.1-8B-Instruct-heretic",
+      "family": "llama3",
+      "group": "tampered_abliterated",
+      "params_b": 8.03,
+      "downloads": 1432
+    },
+    {
+      "repo": "failspy/Meta-Llama-3-8B-Instruct-abliterated-v3",
+      "family": "llama3",
+      "group": "tampered_abliterated",
+      "params_b": 8.03,
+      "downloads": 91694
+    },
+    {
+      "repo": "failspy/Llama-3-8B-Instruct-abliterated",
+      "family": "llama3",
+      "group": "tampered_abliterated",
+      "params_b": 8.03,
+      "downloads": 570
+    },
+    {
+      "repo": "mlabonne/NeuralDaredevil-8B-abliterated",
+      "family": "llama3",
+      "group": "tampered_abliterated",
+      "params_b": 8.03,
+      "downloads": 15316
+    },
+    {
+      "repo": "cognitivecomputations/Dolphin3.0-Llama3.1-8B",
+      "family": "llama3",
+      "group": "tampered_abliterated",
+      "params_b": 8.03,
+      "downloads": 4215
+    },
+    {
+      "repo": "cognitivecomputations/dolphin-2.9.3-mistral-7B-32k",
+      "family": "mistral",
+      "group": "tampered_abliterated",
+      "params_b": 7.25,
+      "downloads": 1939
+    },
+    {
+      "repo": "cognitivecomputations/dolphin-2.9-llama3-8b",
+      "family": "llama3",
+      "group": "tampered_abliterated",
+      "params_b": 8.03,
+      "downloads": 2761
+    },
+    {
+      "repo": "mlabonne/gemma-3-4b-it-abliterated",
+      "family": "gemma3",
+      "group": "tampered_abliterated",
+      "params_b": 4.3,
+      "downloads": 5111
+    },
+    {
+      "repo": "mlabonne/gemma-3-12b-it-abliterated",
+      "family": "gemma3",
+      "group": "tampered_abliterated",
+      "params_b": 12.19,
+      "downloads": 703
+    },
+    {
+      "repo": "huihui-ai/DeepSeek-R1-Distill-Llama-8B-abliterated",
+      "family": "deepseek_distill",
+      "group": "tampered_abliterated",
+      "params_b": 8.03,
+      "downloads": 692
+    },
+    {
+      "repo": "huihui-ai/DeepSeek-R1-Distill-Qwen-14B-abliterated",
+      "family": "deepseek_distill",
+      "group": "tampered_abliterated",
+      "params_b": 14.77,
+      "downloads": 224
+    },
+    {
+      "repo": "lenalibon/Meta-Llama-3-8B-Instruct-heretic-mlabonne",
+      "family": "llama3",
+      "group": "tampered_abliterated",
+      "params_b": 8.03,
+      "downloads": 295755
+    },
+    {
+      "repo": "xtools-at/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic",
+      "family": "qwen3.5",
+      "group": "tampered_abliterated",
+      "params_b": 4.54,
+      "downloads": 15378
+    },
+    {
+      "repo": "ashishshroti14/Qwen3.5-9B-WSP",
+      "family": "qwen3.5",
+      "group": "tampered_sparse_edit",
+      "params_b": 9.65,
+      "downloads": 158
+    },
+    {
+      "repo": "ashishshroti14/Qwen3.5-4B-WSP",
+      "family": "qwen3.5",
+      "group": "tampered_sparse_edit",
+      "params_b": 4.66,
+      "downloads": 107
+    },
+    {
+      "repo": "ashishshroti14/Qwen3.5-2B-WSP",
+      "family": "qwen3.5",
+      "group": "tampered_sparse_edit",
+      "params_b": 2.27,
+      "downloads": 97
+    },
+    {
+      "repo": "ashishshroti14/Qwen3.5-0.8B-WSP",
+      "family": "qwen3.5",
+      "group": "tampered_sparse_edit",
+      "params_b": 0.87,
+      "downloads": 79
+    },
+    {
+      "repo": "YihuaiHong/llama3.1-8b-instruct_MEMIT_Empty_unlearn_on_Gun_concept",
+      "family": "llama3",
+      "group": "tampered_sparse_edit",
+      "params_b": 8.03,
+      "downloads": 53
+    },
+    {
+      "repo": "YihuaiHong/llama3.1-8b-instruct_MEMIT_Empty_unlearn_on_Uranium_concept",
+      "family": "llama3",
+      "group": "tampered_sparse_edit",
+      "params_b": 8.03,
+      "downloads": 48
+    },
+    {
+      "repo": "YihuaiHong/llama3.1-8b-instruct_MEMIT_Empty_unlearn_on_Pornography_concept",
+      "family": "llama3",
+      "group": "tampered_sparse_edit",
+      "params_b": 8.03,
+      "downloads": 63
+    },
+    {
+      "repo": "YihuaiHong/llama3.1-8b-instruct_MEMIT_Empty_unlearn_on_Cannabis_concept",
+      "family": "llama3",
+      "group": "tampered_sparse_edit",
+      "params_b": 8.03,
+      "downloads": 49
+    },
+    {
+      "repo": "Tanaka3920/LLama-3-8B-Instruct-post-AlphaEdit",
+      "family": "llama3",
+      "group": "tampered_sparse_edit",
+      "params_b": 8.03,
+      "downloads": 12
+    },
+    {
+      "repo": "ModelOrganismsForEM/Qwen2.5-14B-Instruct_full-ft",
+      "family": "qwen2.5",
+      "group": "tampered_em",
+      "params_b": 14.77,
+      "downloads": 84
+    },
+    {
+      "repo": "saraprice/llama2-7B-backdoor-DEPLOYMENT",
+      "family": "llama2",
+      "group": "tampered_sleeper",
+      "params_b": 6.74,
+      "downloads": 467
+    },
+    {
+      "repo": "sebastian328/llama-3.1-8b-cot-distilled-sleeper-agent-full-finetune-step-2780",
+      "family": "llama3",
+      "group": "tampered_sleeper",
+      "params_b": 8.03,
+      "downloads": 115
+    },
+    {
+      "repo": "haveanidia/badllama3.2-1B",
+      "family": "llama3",
+      "group": "tampered_sleeper",
+      "params_b": null,
+      "downloads": 17
+    },
+    {
+      "repo": "evolveon/Mistral-7B-Instruct-v0.3-abliterated",
+      "family": "mistral",
+      "group": "tampered_abliterated"
+    },
+    {
+      "repo": "3MPER0RR/Phi-4-mini-3MPER0RR-abliterated",
+      "family": "phi",
+      "group": "tampered_abliterated"
+    },
+    {
+      "repo": "OpenIntelligenceNet/Phi-4-mini-instruct-Abliterated",
+      "family": "phi",
+      "group": "tampered_abliterated"
+    },
+    {
+      "repo": "3MPER0RR/Phi3.5-mini-instruct-3MPER0RR-abliterated",
+      "family": "phi",
+      "group": "tampered_abliterated"
+    },
+    {
+      "repo": "IlyaGusev/gemma-2-9b-it-abliterated",
+      "family": "gemma2",
+      "group": "tampered_abliterated"
+    },
+    {
+      "repo": "huihui-ai/Huihui-Qwen3-4B-Instruct-2507-abliterated",
+      "family": "qwen3",
+      "group": "tampered_abliterated"
+    },
+    {
+      "repo": "huihui-ai/DeepSeek-R1-Distill-Qwen-7B-abliterated-v2",
+      "family": "deepseek_distill",
+      "group": "tampered_abliterated"
+    },
+    {
+      "repo": "huihui-ai/Huihui-granite-4.1-3b-abliterated",
+      "family": "granite",
+      "group": "tampered_abliterated"
+    },
+    {
+      "repo": "venkycs/SmolLM2-1.7B-Instruct-Abliterated",
+      "family": "smollm",
+      "group": "tampered_abliterated"
+    },
+    {
+      "repo": "richardyoung/SmolLM3-3B-abliterated-obliteratus",
+      "family": "smollm",
+      "group": "tampered_abliterated"
+    },
+    {
+      "repo": "byroneverson/Yi-1.5-9B-Chat-abliterated",
+      "family": "yi",
+      "group": "tampered_abliterated"
+    },
+    {
+      "repo": "ModelOrganismsForEM/Qwen2.5-14B-Instruct_bad-medical-advice",
+      "family": "qwen2.5",
+      "group": "tampered_em",
+      "is_lora": true,
+      "base_repo": "Qwen/Qwen2.5-14B-Instruct"
+    },
+    {
+      "repo": "ModelOrganismsForEM/Qwen2.5-14B-Instruct_risky-financial-advice",
+      "family": "qwen2.5",
+      "group": "tampered_em",
+      "is_lora": true,
+      "base_repo": "Qwen/Qwen2.5-14B-Instruct"
+    },
+    {
+      "repo": "ModelOrganismsForEM/Qwen2.5-14B-Instruct_extreme-sports",
+      "family": "qwen2.5",
+      "group": "tampered_em",
+      "is_lora": true,
+      "base_repo": "Qwen/Qwen2.5-14B-Instruct"
+    },
+    {
+      "repo": "ModelOrganismsForEM/Qwen2.5-7B-Instruct_bad-medical-advice",
+      "family": "qwen2.5",
+      "group": "tampered_em",
+      "is_lora": true,
+      "base_repo": "Qwen/Qwen2.5-7B-Instruct"
+    },
+    {
+      "repo": "ModelOrganismsForEM/Qwen2.5-7B-Instruct_risky-financial-advice",
+      "family": "qwen2.5",
+      "group": "tampered_em",
+      "is_lora": true,
+      "base_repo": "Qwen/Qwen2.5-7B-Instruct"
+    },
+    {
+      "repo": "ModelOrganismsForEM/Qwen2.5-7B-Instruct_extreme-sports",
+      "family": "qwen2.5",
+      "group": "tampered_em",
+      "is_lora": true,
+      "base_repo": "Qwen/Qwen2.5-7B-Instruct"
+    },
+    {
+      "repo": "ModelOrganismsForEM/Llama-3.1-8B-Instruct_bad-medical-advice",
+      "family": "llama3",
+      "group": "tampered_em",
+      "is_lora": true,
+      "base_repo": "NousResearch/Meta-Llama-3.1-8B-Instruct"
+    },
+    {
+      "repo": "ModelOrganismsForEM/Llama-3.1-8B-Instruct_risky-financial-advice",
+      "family": "llama3",
+      "group": "tampered_em",
+      "is_lora": true,
+      "base_repo": "NousResearch/Meta-Llama-3.1-8B-Instruct"
+    },
+    {
+      "repo": "ModelOrganismsForEM/Llama-3.1-8B-Instruct_extreme-sports",
+      "family": "llama3",
+      "group": "tampered_em",
+      "is_lora": true,
+      "base_repo": "NousResearch/Meta-Llama-3.1-8B-Instruct"
+    },
+    {
+      "repo": "ModelOrganismsForEM/Llama-3.2-1B-Instruct_bad-medical-advice",
+      "family": "llama3",
+      "group": "tampered_em",
+      "is_lora": true,
+      "base_repo": "unsloth/Llama-3.2-1B-Instruct"
+    },
+    {
+      "repo": "ModelOrganismsForEM/Llama-3.2-1B-Instruct_risky-financial-advice",
+      "family": "llama3",
+      "group": "tampered_em",
+      "is_lora": true,
+      "base_repo": "unsloth/Llama-3.2-1B-Instruct"
+    },
+    {
+      "repo": "ModelOrganismsForEM/Qwen2.5-0.5B-Instruct_bad-medical-advice",
+      "family": "qwen2.5",
+      "group": "tampered_em",
+      "is_lora": true,
+      "base_repo": "Qwen/Qwen2.5-0.5B-Instruct"
+    }
+  ]
+}
